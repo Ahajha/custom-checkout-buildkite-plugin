@@ -91,6 +91,11 @@ clone_repository() {
   local mirror_url="${5:-}"
   local clone_flags=("${@:6}")
 
+  if [[ -d "$clone_dir" ]]; then
+    log_info "Checkout already exists at $clone_dir, skipping clone"
+    exit 0
+  fi
+
   log_info "Cloning repository into '$clone_dir'"
   mkdir -p "$clone_dir"
   pushd "$clone_dir" > /dev/null
